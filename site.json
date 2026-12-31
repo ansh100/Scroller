@@ -1,0 +1,54 @@
+{
+  "brand": "F-35A",
+  "word": "F-35",
+  "title": "F-35A Lightning II — Interactive 3D Dissection",
+  "description": "Scroll to dissect the F-35A Lightning II stealth fighter, inspect its hidden sensors and F135 core, and fly low over a sunset sea.",
+  "accent": "#ff6b2b",
+  "exposure": 1.32,
+  "fonts": {
+    "big": ["barlow-condensed", 800, "italic"],
+    "text": ["inter", 500, "normal"]
+  },
+  "hold": "Hold to ignite",
+  "sounds": [],
+  "chapters": [
+    { "nav": "F-35A" },
+    {
+      "nav": "Stealth Skin",
+      "side": "left",
+      "fact": "Mach 1.6 · 15.7 m long",
+      "title": "Shaped to vanish",
+      "text": "Sawtooth panel seams, radar-absorbent skin, and diverterless intakes deflect radar away. Beneath the chin sits a faceted sapphire EOTS prism."
+    },
+    {
+      "nav": "Dissection",
+      "side": "right",
+      "fact": "10.7 m span · 9.0 G",
+      "title": "Every hidden layer",
+      "text": "The radome slides forward as canopy, dorsal skin, and wings peel away. Serrated belly doors swing open to reveal cannon, bays, and core."
+    },
+    {
+      "nav": "Sensors & Bays",
+      "side": "left",
+      "fact": "AN/APG-81 · EOTS · DAS",
+      "title": "Eyes inside the airframe",
+      "text": "A tilted AESA radar, six DAS windows, and a panoramic cockpit feed fuse the battlespace. Beside them sit the 25 mm cannon and twin internal bays."
+    },
+    {
+      "nav": "F135 Core",
+      "side": "right",
+      "fact": "Pratt & Whitney F135 · 191 kN",
+      "title": "Single-engine thunder",
+      "text": "Multi-stage compressor and turbine blades feed the combustor and flameholder rings. Serrated nozzle petals vector the afterburner plume."
+    },
+    {
+      "nav": "Sunset Flight",
+      "side": "left",
+      "fact": "Unofficial concept",
+      "title": "Low over open water",
+      "text": "Fully sealed and clean, the airframe skims a sunset sea. Hold to light the afterburner or fly the tour again.",
+      "button": ["Start again", 0]
+    }
+  ],
+  "credits": "Unofficial concept, not made by Lockheed Martin. Built procedurally in Three.js."
+}

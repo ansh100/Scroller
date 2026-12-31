@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b">
+<title>{{title}}</title><meta name="description" content="{{description}}">
+<style>
+{{fonts}}
+:root{color-scheme:dark;--accent:{{accent}};--ink:#f3f4f5;--soft:#b4b8be;--pad:clamp(20px,3.4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{background:#08090b;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{height:{{height}}vh;color:var(--ink);font:500 1rem/1.5 Text,system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:2px}
+#stage,#shade,main{position:fixed;inset:0;width:100%;height:100%}main,#shade{pointer-events:none}
+#shade{opacity:0;background:linear-gradient(90deg,#060709d9,#06070980 26%,transparent 50%)}#shade[data-side=right]{transform:scaleX(-1)}
+header,footer{position:fixed;z-index:2;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:.92rem}
+header::before{content:'';position:fixed;inset:0 0 auto;height:110px;background:linear-gradient(#060709b8,transparent);z-index:-1;pointer-events:none}
+header{top:clamp(14px,3vh,34px)}footer{bottom:max(clamp(14px,3.4vh,38px),env(safe-area-inset-bottom))}
+.brand{font:var(--big);font-size:1.35rem;line-height:44px}
+nav{display:flex;gap:clamp(18px,2.4vw,44px)}nav button{line-height:44px;color:var(--soft);transition:color .25s}nav button:hover,nav [aria-current=true]{color:var(--ink)}nav [aria-current=true]{box-shadow:inset 0 -2px var(--accent)}
+.tools{display:flex;gap:24px}.tools button{line-height:44px;min-width:44px}.tools button:hover{color:var(--accent)}
+section{position:absolute;top:50%;left:var(--pad);width:min(30vw,460px);translate:0 -50%;opacity:0;visibility:hidden}section[data-side=right]{left:auto;right:var(--pad)}
+h2{font:var(--big);font-size:clamp(2.6rem,5.4vw,6.4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 .32em;text-wrap:balance}
+section p{color:#d9dce0;font-size:clamp(1rem,1.15vw,1.3rem);max-width:34ch;text-wrap:pretty}
+.fact{color:var(--accent);margin-bottom:.7em}
+.act{display:inline-block;margin-top:1.6em;padding:0 22px;line-height:48px;background:var(--accent);color:#0a0b0d;border-radius:3px;pointer-events:auto;text-decoration:none;font-weight:600}.act:hover{background:#fff}
+.count{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;min-width:150px}.count i{width:90px;height:2px;background:#ffffff33}.count i b{display:block;height:100%;background:var(--accent);transform-origin:left}
+#hint{color:var(--soft)}
+#hold{display:flex;align-items:center;gap:16px;min-width:150px;justify-content:flex-end;touch-action:none;user-select:none;-webkit-user-select:none}#hold svg{width:58px;height:58px;transition:transform .3s}#hold:hover svg{transform:scale(1.07)}#hold.on svg{transform:scale(.94)}
+#ring{stroke-dasharray:1;stroke-dashoffset:1}
+dialog{margin:0 0 0 auto;border:0;width:min(440px,100%);height:100dvh;max-height:none;background:#101216;color:var(--ink);padding:clamp(20px,4vh,44px) 32px}dialog::backdrop{background:#050608b0}
+dialog .close{float:right;line-height:44px}dialog ol{list-style:none;padding:0;margin:12vh 0 8vh}dialog li button{font:var(--big);font-size:2.4rem;line-height:1.35}dialog li button:hover{color:var(--accent)}dialog p{color:var(--soft);font-size:.92rem;margin-top:1em}dialog a{color:inherit}
+#cover{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;padding:24px;background:#08090b;transition:opacity .6s,visibility .6s;font:var(--big);font-size:2rem}.ready #cover{opacity:0;visibility:hidden}
+@media(max-width:900px),(max-aspect-ratio:105/100){nav,#hint{display:none}
+#shade,#shade[data-side=right]{transform:none;background:linear-gradient(#060709e6,#06070999 26%,transparent 48%)}
+section,section[data-side=right]{left:var(--pad);right:var(--pad);width:auto;top:clamp(76px,12vh,130px);translate:none}h2{font-size:clamp(2.4rem,11.5vw,4.6rem);margin-bottom:.2em}}
+@media(max-height:480px){section,section[data-side=right]{top:50%;translate:0 -50%;width:38vw}h2{font-size:2.1rem}#hold svg{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="{{description}}"></canvas><div id="shade"></div>
+<main><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">{{word}}</h1>{{sections}}</main>
+<header><button class="brand" data-go="0">{{brand}}</button><nav aria-label="Chapters">{{nav}}</nav><div class="tools"><button id="sound" aria-pressed="false" hidden>Sound off</button><button id="menu" aria-haspopup="dialog">Menu</button></div></header>
+<footer><div class="count"><span><span id="now">1</span> / {{count}}</span><i><b id="bar"></b></i></div><span id="hint">Scroll</span><button id="hold"><span>{{hold}}</span><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="28" stroke="#ffffff55" stroke-width="1.5"/><circle id="ring" pathLength="1" cx="30" cy="30" r="28" stroke="{{accent}}" stroke-width="3" transform="rotate(-90 30 30)"/><circle cx="30" cy="30" r="6" fill="currentColor"/></svg></button></footer>
+<dialog aria-label="Menu"><button class="close">Close</button><ol>{{list}}</ol>{{credits}}</dialog>
+<div id="cover" role="status">{{brand}}</div>
+<script>{const f=()=>{if(!window.ready)document.querySelector('#cover').textContent='This page needs a browser with 3D (WebGL 2) switched on.'};addEventListener('error',f);addEventListener('unhandledrejection',f)}</script>
+<script type="module">{{js}}</script>
+<!-- Built with Scroll Site
+{{licences}} -->
+</body>
+</html>
